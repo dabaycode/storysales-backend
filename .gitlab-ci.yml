@@ -1,0 +1,59 @@
+variables:
+  PULL_IMAGE: ${CI_REGISTRY}/${CI_PROJECT_PATH}
+
+stages:
+  - build
+  - deploy
+
+DockerImage:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - docker login --username $CI_REGISTRY_USER --password $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build -t $(./docker-image-name.sh) .
+    - docker push $(./docker-image-name.sh)
+    - echo $(ONLY_VERSION=true ./docker-image-name.sh)  >| .dockerimagetag_$CI_BUILD_REF
+  artifacts:
+    when: on_success
+    paths:
+      - .dockerimagetag_$CI_BUILD_REF
+    expire_in: 25 mins
+  only:
+    - tags
+
+.deploy: &deploy
+  stage: deploy
+  image: dtzar/helm-kubectl:3.2.4
+  before_script:
+    - apk add --no-cache make gnupg
+    - mkdir ~/.kube
+    - echo ${KUBECFG} | base64 -d > ~/.kube/config
+    - echo ${GPG_PASS} | base64 -d > ~/gpg-passphrase
+  script:
+    - export IMAGE_TAG=`cat .dockerimagetag_$CI_BUILD_REF`
+    - make decrypt
+    - helm upgrade storysdk-backend --install -f chart/${NAMESPACE}.values.yaml --namespace ${NAMESPACE} chart --set image.repository=${PULL_IMAGE},image.tag=${IMAGE_TAG} --set global.env=${NAMESPACE}
+  only:
+    - tags
+
+deploy_staging:
+  variables:
+    NAMESPACE: staging
+  extends: .deploy
+  environment:
+    name: "staging"
+  only:
+    - tags
+  when: manual
+
+deploy_production:
+  variables:
+    NAMESPACE: production
+  extends: .deploy
+  environment:
+    name: "production"
+  only:
+    - tags
+  when: manual

@@ -1,0 +1,9 @@
+.idea
+.env
+.data
+.bin
+cover.out
+chart/templates/secret.yaml
+*.DS_Store
+qodana.yaml
+.vscode

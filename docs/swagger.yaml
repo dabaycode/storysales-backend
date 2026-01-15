@@ -1,0 +1,5850 @@
+basePath: /
+definitions:
+  browser.Html2Image:
+    properties:
+      body:
+        type: string
+      css:
+        type: string
+      head:
+        type: string
+      height:
+        type: integer
+      js:
+        type: string
+      width:
+        type: integer
+    required:
+    - body
+    - height
+    - width
+    type: object
+  internal_api_delivery_http_api_v1.ResponseData:
+    properties:
+      data: {}
+      error:
+        type: string
+    required:
+    - data
+    type: object
+  internal_api_delivery_http_api_v1.ResponseError:
+    properties:
+      data: {}
+      error:
+        example: error message
+        type: string
+    required:
+    - error
+    type: object
+  internal_api_delivery_http_api_v1.ResponseOK:
+    properties:
+      data:
+        example: ok
+        type: string
+      error:
+        type: string
+    required:
+    - data
+    - error
+    type: object
+  internal_api_delivery_http_sdk_v1.ResponseData:
+    properties:
+      data: {}
+      error:
+        type: string
+    required:
+    - data
+    type: object
+  internal_api_delivery_http_sdk_v1.ResponseError:
+    properties:
+      data: {}
+      error:
+        example: error message
+        type: string
+    required:
+    - error
+    type: object
+  internal_api_delivery_http_sdk_v1.ResponseOK:
+    properties:
+      data:
+        example: ok
+        type: string
+      error:
+        type: string
+    required:
+    - data
+    - error
+    type: object
+  model.AnalyticsReportItem:
+    properties:
+      total:
+        type: integer
+      value:
+        type: string
+    type: object
+  model.AnalyticsUsersUnit:
+    properties:
+      date:
+        type: string
+      total:
+        type: integer
+    type: object
+  model.App:
+    properties:
+      android_app_id:
+        type: string
+      created_at:
+        type: string
+      domain:
+        type: string
+      id:
+        type: string
+      ios_app_id:
+        type: string
+      localization:
+        $ref: '#/definitions/model.AppLocalization'
+      premium_owner:
+        type: boolean
+      sdk_token:
+        type: string
+      setting_android:
+        type: object
+      setting_ios:
+        type: object
+      settings:
+        type: object
+      share:
+        type: boolean
+      title:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    required:
+    - user_id
+    type: object
+  model.AppInputCreate:
+    properties:
+      android_app_id:
+        type: string
+      created_at:
+        type: string
+      domain:
+        type: string
+      ios_app_id:
+        type: string
+      localization:
+        $ref: '#/definitions/model.AppLocalization'
+      setting_android:
+        type: object
+      setting_ios:
+        type: object
+      settings:
+        type: object
+      share:
+        type: boolean
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  model.AppInputUpdate:
+    properties:
+      android_app_id:
+        type: string
+      domain:
+        type: string
+      ios_app_id:
+        type: string
+      localization:
+        $ref: '#/definitions/model.AppLocalization'
+      setting_android:
+        type: object
+      setting_ios:
+        type: object
+      settings:
+        type: object
+      share:
+        type: boolean
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  model.AppLocalization:
+    properties:
+      default:
+        type: string
+      languages:
+        items:
+          type: string
+        type: array
+    type: object
+  model.AppShowWithUserData:
+    properties:
+      android_app_id:
+        type: string
+      collaboration_role:
+        $ref: '#/definitions/model.CollaborationRole'
+      collaborators_count:
+        type: integer
+      created_at:
+        type: string
+      domain:
+        type: string
+      id:
+        type: string
+      ios_app_id:
+        type: string
+      localization:
+        $ref: '#/definitions/model.AppLocalization'
+      sdk_token:
+        type: string
+      setting_android:
+        type: object
+      setting_ios:
+        type: object
+      settings:
+        type: object
+      share:
+        type: boolean
+      stories_count:
+        $ref: '#/definitions/model.StoryCount'
+      title:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    required:
+    - user_id
+    type: object
+  model.AppStoriesCountResponse:
+    properties:
+      app_id:
+        type: string
+      app_title:
+        type: string
+      stories_count:
+        type: integer
+    required:
+    - app_id
+    - app_title
+    - stories_count
+    type: object
+  model.AuthTokenRefreshInput:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  model.AuthTokenWithUserResponse:
+    properties:
+      access_token:
+        type: string
+      expiration_time:
+        type: string
+      refresh_token:
+        type: string
+      user:
+        $ref: '#/definitions/model.UserResponse'
+    required:
+    - access_token
+    - expiration_time
+    - refresh_token
+    - user
+    type: object
+  model.Collaboration:
+    properties:
+      app_id:
+        type: string
+      collaborator_email:
+        type: string
+      collaborator_id:
+        type: string
+      created_at:
+        type: string
+      creator_id:
+        type: string
+      id:
+        type: string
+      role:
+        $ref: '#/definitions/model.CollaborationRole'
+      status:
+        $ref: '#/definitions/model.CollaborationStatus'
+      updated_at:
+        type: string
+    type: object
+  model.CollaborationInputCreate:
+    properties:
+      app_id:
+        type: string
+      collaborator_email:
+        type: string
+      role:
+        $ref: '#/definitions/model.CollaborationRole'
+    required:
+    - collaborator_email
+    - role
+    type: object
+  model.CollaborationInputUpdate:
+    properties:
+      role:
+        $ref: '#/definitions/model.CollaborationRole'
+      status:
+        $ref: '#/definitions/model.CollaborationStatus'
+    type: object
+  model.CollaborationRole:
+    enum:
+    - owner
+    - admin
+    - member
+    type: string
+    x-enum-varnames:
+    - CollaborationRoleOwner
+    - CollaborationRoleAdmin
+    - CollaborationRoleMember
+  model.CollaborationStatus:
+    enum:
+    - new
+    - confirm
+    - decline
+    - remove
+    type: string
+    x-enum-varnames:
+    - CollaborationStatusNew
+    - CollaborationStatusConfirm
+    - CollaborationStatusDecline
+    - CollaborationStatusRemove
+  model.CollaboratorResponse:
+    properties:
+      collaborator_email:
+        type: string
+      collaborator_id:
+        type: string
+      id:
+        type: string
+      role:
+        $ref: '#/definitions/model.CollaborationRole'
+      status:
+        $ref: '#/definitions/model.CollaborationStatus'
+    type: object
+  model.CreateStripeCheckoutSessionRequest:
+    properties:
+      limit:
+        type: integer
+      price_id:
+        type: string
+    required:
+    - price_id
+    type: object
+  model.CreateStripeCheckoutSessionResponse:
+    properties:
+      after_expiration: {}
+      allow_promotion_codes:
+        type: boolean
+      amount_subtotal:
+        type: integer
+      amount_total:
+        type: integer
+      automatic_tax:
+        properties:
+          enabled:
+            type: boolean
+          status:
+            type: string
+        type: object
+      billing_address_collection:
+        type: string
+      cancel_url:
+        type: string
+      client_reference_id:
+        type: string
+      client_secret:
+        type: string
+      consent: {}
+      consent_collection: {}
+      created:
+        type: integer
+      currency:
+        type: string
+      currency_conversion: {}
+      custom_fields:
+        items: {}
+        type: array
+      custom_text:
+        properties:
+          shipping_address: {}
+          submit: {}
+          terms_of_service_acceptance: {}
+        type: object
+      customer:
+        properties:
+          address: {}
+          balance:
+            type: integer
+          cash_balance: {}
+          created:
+            type: integer
+          currency:
+            type: string
+          default_source: {}
+          deleted:
+            type: boolean
+          delinquent:
+            type: boolean
+          description:
+            type: string
+          discount: {}
+          email:
+            type: string
+          id:
+            type: string
+          invoice_credit_balance: {}
+          invoice_prefix:
+            type: string
+          invoice_settings: {}
+          livemode:
+            type: boolean
+          metadata: {}
+          name:
+            type: string
+          next_invoice_sequence:
+            type: integer
+          object:
+            type: string
+          phone:
+            type: string
+          preferred_locales: {}
+          shipping: {}
+          sources: {}
+          subscriptions: {}
+          tax: {}
+          tax_exempt:
+            type: string
+          tax_ids: {}
+          test_clock: {}
+        type: object
+      customer_creation:
+        type: string
+      customer_details:
+        properties:
+          address: {}
+          email:
+            type: string
+          name:
+            type: string
+          phone:
+            type: string
+          tax_exempt:
+            type: string
+          tax_ids: {}
+        type: object
+      customer_email:
+        type: string
+      expires_at:
+        type: integer
+      id:
+        type: string
+      invoice: {}
+      invoice_creation: {}
+      line_items: {}
+      livemode:
+        type: boolean
+      locale:
+        type: string
+      metadata:
+        type: object
+      mode:
+        type: string
+      object:
+        type: string
+      payment_intent: {}
+      payment_link: {}
+      payment_method_collection:
+        type: string
+      payment_method_configuration_details:
+        properties:
+          id:
+            type: string
+          parent:
+            type: string
+        type: object
+      payment_method_options: {}
+      payment_method_types:
+        items:
+          type: string
+        type: array
+      payment_status:
+        type: string
+      phone_number_collection:
+        properties:
+          enabled:
+            type: boolean
+        type: object
+      recovered_from:
+        type: string
+      redirect_on_completion:
+        type: string
+      return_url:
+        type: string
+      setup_intent: {}
+      shipping_address_collection: {}
+      shipping_cost: {}
+      shipping_details: {}
+      shipping_options:
+        items: {}
+        type: array
+      status:
+        type: string
+      submit_type:
+        type: string
+      subscription: {}
+      success_url:
+        type: string
+      tax_id_collection: {}
+      total_details:
+        properties:
+          amount_discount:
+            type: integer
+          amount_shipping:
+            type: integer
+          amount_tax:
+            type: integer
+          breakdown: {}
+        type: object
+      ui_mode:
+        type: string
+      url:
+        type: string
+    type: object
+  model.CreateStripeSubscriptionRequest:
+    properties:
+      limit:
+        type: integer
+      payment_method_id:
+        type: string
+      price_id:
+        type: string
+    type: object
+  model.Group:
+    properties:
+      active:
+        type: boolean
+      app_id:
+        type: string
+      category:
+        type: string
+      created_at:
+        type: string
+      description:
+        additionalProperties:
+          type: string
+        type: object
+      dynamic_segmentation:
+        type: object
+      end_time:
+        type: string
+      id:
+        type: string
+      image_url:
+        additionalProperties:
+          type: string
+        type: object
+      parent_id:
+        type: string
+      settings:
+        type: object
+      start_time:
+        type: string
+      static_segmentation:
+        type: object
+      statistic:
+        $ref: '#/definitions/model.GroupStatistic'
+      target_limit:
+        type: object
+      title:
+        additionalProperties:
+          type: string
+        type: object
+      type:
+        $ref: '#/definitions/model.GroupType'
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    required:
+    - app_id
+    - image_url
+    - title
+    - user_id
+    type: object
+  model.GroupInputCreate:
+    properties:
+      active:
+        type: boolean
+      category:
+        type: string
+      description:
+        additionalProperties:
+          type: string
+        type: object
+      dynamic_segmentation:
+        type: object
+      end_time:
+        type: string
+      image_url:
+        additionalProperties:
+          type: string
+        type: object
+      parent_id:
+        type: string
+      settings:
+        type: object
+      start_time:
+        type: string
+      static_segmentation:
+        type: object
+      target_limit:
+        type: object
+      title:
+        additionalProperties:
+          type: string
+        type: object
+      type:
+        $ref: '#/definitions/model.GroupType'
+    required:
+    - title
+    type: object
+  model.GroupInputUpdate:
+    properties:
+      active:
+        type: boolean
+      category:
+        type: string
+      description:
+        additionalProperties:
+          type: string
+        type: object
+      dynamic_segmentation:
+        type: object
+      end_time:
+        type: string
+      image_url:
+        additionalProperties:
+          type: string
+        type: object
+      parent_id:
+        type: string
+      settings:
+        type: object
+      start_time:
+        type: string
+      static_segmentation:
+        type: object
+      target_limit:
+        type: object
+      title:
+        additionalProperties:
+          type: string
+        type: object
+      type:
+        $ref: '#/definitions/model.GroupType'
+    type: object
+  model.GroupSDKResponse:
+    properties:
+      active:
+        type: boolean
+      app_id:
+        type: string
+      category:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      dynamic_segmentation:
+        type: object
+      end_time:
+        type: string
+      id:
+        type: string
+      image_url:
+        type: string
+      parent_id:
+        type: string
+      settings:
+        type: object
+      start_time:
+        type: string
+      static_segmentation:
+        type: object
+      target_limit:
+        type: object
+      title:
+        type: string
+      type:
+        $ref: '#/definitions/model.GroupType'
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    required:
+    - app_id
+    - image_url
+    - title
+    - user_id
+    type: object
+  model.GroupStatistic:
+    properties:
+      click:
+        type: integer
+      complition_rate:
+        type: number
+      duration:
+        type: number
+      finish:
+        type: integer
+      impression:
+        type: integer
+      open:
+        type: integer
+      start:
+        type: integer
+      time_of_complition:
+        type: number
+    type: object
+  model.GroupType:
+    enum:
+    - group
+    - onboarding
+    - template
+    - carousel
+    - preview-widget
+    - parent-group
+    type: string
+    x-enum-varnames:
+    - GroupTypeGroup
+    - GroupTypeOnboarding
+    - GroupTypeTemplate
+    - GroupTypeCarousel
+    - GroupTypePreviewWidget
+    - GroupTypeParentGroup
+  model.Locale:
+    properties:
+      icon:
+        type: string
+      name:
+        type: string
+      short_name:
+        type: string
+    required:
+    - icon
+    - name
+    - short_name
+    type: object
+  model.ReactionInputCreate:
+    description: Reaction Create
+    properties:
+      country:
+        description: Country code in ISO 3166-1 alpha-2 format
+        example: us, ru, de
+        type: string
+      device:
+        description: Device type
+        example: mobile, tablet, desktop
+        type: string
+      group_id:
+        type: string
+      locale:
+        type: string
+      os:
+        description: OS name.
+        example: Windows, Linux, MacOS, Android, iOS
+        type: string
+      story_id:
+        type: string
+      type:
+        $ref: '#/definitions/model.ReactionType'
+      user_id:
+        type: string
+      value:
+        type: string
+      widget_id:
+        type: string
+    required:
+    - group_id
+    - locale
+    - user_id
+    type: object
+  model.ReactionType:
+    enum:
+    - ""
+    - open
+    - click
+    - duration
+    - impression
+    - answer
+    - next
+    - back
+    - close
+    - start
+    - finish
+    type: string
+    x-enum-varnames:
+    - ReactionTypeUnknown
+    - ReactionTypeOpen
+    - ReactionTypeClick
+    - ReactionTypeDuration
+    - ReactionTypeImpression
+    - ReactionTypeAnswer
+    - ReactionTypeNext
+    - ReactionTypeBack
+    - ReactionTypeClose
+    - ReactionTypeStart
+    - ReactionTypeFinish
+  model.ShortInputCreate:
+    properties:
+      data:
+        type: object
+    type: object
+  model.ShortResponse:
+    properties:
+      data:
+        type: object
+      id:
+        type: string
+    type: object
+  model.StorageResponse:
+    properties:
+      file_url:
+        type: string
+      id:
+        type: string
+    type: object
+  model.Story:
+    properties:
+      created_at:
+        type: string
+      creator_id:
+        type: string
+      group_id:
+        type: string
+      id:
+        type: string
+      layer_data:
+        type: object
+      position:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  model.StoryCount:
+    properties:
+      active_stories_count:
+        type: integer
+      all_stories_count:
+        type: integer
+    type: object
+  model.StoryData:
+    properties:
+      background:
+        type: object
+      end_time:
+        type: string
+      history:
+        type: object
+      is_hidden:
+        type: boolean
+      is_sync_design_active:
+        type: boolean
+      start_time:
+        type: string
+      status:
+        $ref: '#/definitions/model.StoryStatus'
+      widgets:
+        items:
+          type: object
+        type: array
+    type: object
+  model.StoryInputCreate:
+    properties:
+      id:
+        type: string
+      layer_data:
+        type: object
+      position:
+        type: integer
+      story_data:
+        additionalProperties:
+          $ref: '#/definitions/model.StoryData'
+        type: object
+    type: object
+  model.StoryInputUpdate:
+    properties:
+      layer_data:
+        type: object
+      position:
+        type: integer
+      story_data:
+        additionalProperties:
+          $ref: '#/definitions/model.StoryData'
+        type: object
+    type: object
+  model.StorySDKResponse:
+    properties:
+      created_at:
+        type: string
+      creator_id:
+        type: string
+      group_id:
+        type: string
+      id:
+        type: string
+      layer_data:
+        type: object
+      position:
+        type: integer
+      story_data:
+        $ref: '#/definitions/model.StoryData'
+      updated_at:
+        type: string
+    type: object
+  model.StoryStatus:
+    enum:
+    - active
+    - draft
+    - unpublished
+    type: string
+    x-enum-varnames:
+    - StoryStatusActive
+    - StoryStatusDraft
+    - StoryStatusUnpublished
+  model.StoryUpdateStatusesRequest:
+    properties:
+      locale:
+        type: string
+      status:
+        $ref: '#/definitions/model.StoryStatus'
+    required:
+    - locale
+    - status
+    type: object
+  model.StripeCustomer:
+    properties:
+      address: {}
+      balance:
+        type: integer
+      created:
+        type: integer
+      currency: {}
+      default_source: {}
+      delinquent:
+        type: boolean
+      description: {}
+      discount: {}
+      email:
+        type: string
+      id:
+        type: string
+      invoice_prefix:
+        type: string
+      invoice_settings:
+        properties:
+          custom_fields: {}
+          default_payment_method: {}
+          footer: {}
+          rendering_options: {}
+        type: object
+      livemode:
+        type: boolean
+      metadata:
+        type: object
+      name:
+        type: string
+      next_invoice_sequence:
+        type: integer
+      object:
+        type: string
+      phone: {}
+      preferred_locales:
+        items: {}
+        type: array
+      shipping: {}
+      tax_exempt:
+        type: string
+      test_clock: {}
+    type: object
+  model.StripePaymentMethod:
+    properties:
+      acss_debit: {}
+      affirm: {}
+      afterpay_clearpay: {}
+      alipay: {}
+      au_becs_debit: {}
+      bacs_debit: {}
+      bancontact: {}
+      billing_details:
+        properties:
+          address:
+            properties:
+              city:
+                type: string
+              country:
+                type: string
+              line1:
+                type: string
+              line2:
+                type: string
+              postal_code:
+                type: string
+              state:
+                type: string
+            type: object
+          email:
+            type: string
+          name:
+            type: string
+          phone:
+            type: string
+        type: object
+      blik: {}
+      boleto: {}
+      card:
+        properties:
+          brand:
+            type: string
+          checks:
+            properties:
+              address_line1_check:
+                type: string
+              address_postal_code_check:
+                type: string
+              cvc_check:
+                type: string
+            type: object
+          country:
+            type: string
+          description:
+            type: string
+          exp_month:
+            type: integer
+          exp_year:
+            type: integer
+          fingerprint:
+            type: string
+          funding:
+            type: string
+          iin:
+            type: string
+          issuer:
+            type: string
+          last4:
+            type: string
+          networks:
+            properties:
+              available:
+                items:
+                  type: string
+                type: array
+              preferred:
+                type: string
+            type: object
+          three_d_secure_usage:
+            properties:
+              supported:
+                type: boolean
+            type: object
+          wallet: {}
+        type: object
+      card_present: {}
+      cashapp: {}
+      created:
+        type: integer
+      customer:
+        properties:
+          address: {}
+          balance:
+            type: integer
+          cash_balance: {}
+          created:
+            type: integer
+          currency:
+            type: string
+          default_source: {}
+          deleted:
+            type: boolean
+          delinquent:
+            type: boolean
+          description:
+            type: string
+          discount: {}
+          email:
+            type: string
+          id:
+            type: string
+          invoice_credit_balance: {}
+          invoice_prefix:
+            type: string
+          invoice_settings: {}
+          livemode:
+            type: boolean
+          metadata: {}
+          name:
+            type: string
+          next_invoice_sequence:
+            type: integer
+          object:
+            type: string
+          phone:
+            type: string
+          preferred_locales: {}
+          shipping: {}
+          sources: {}
+          subscriptions: {}
+          tax: {}
+          tax_exempt:
+            type: string
+          tax_ids: {}
+          test_clock: {}
+        type: object
+      customer_balance: {}
+      eps: {}
+      fpx: {}
+      giropay: {}
+      grabpay: {}
+      id:
+        type: string
+      ideal: {}
+      interac_present: {}
+      klarna: {}
+      konbini: {}
+      link: {}
+      livemode:
+        type: boolean
+      metadata:
+        type: object
+      object:
+        type: string
+      oxxo: {}
+      p24: {}
+      paynow: {}
+      paypal: {}
+      pix: {}
+      promptpay: {}
+      radar_options: {}
+      sepa_debit: {}
+      sofort: {}
+      type:
+        type: string
+      us_bank_account: {}
+      wechat_pay: {}
+      zip: {}
+    type: object
+  model.StripePrice:
+    properties:
+      active:
+        type: boolean
+      billing_scheme:
+        type: string
+      created:
+        type: integer
+      currency:
+        type: string
+      currency_options: {}
+      custom_unit_amount: {}
+      deleted:
+        type: boolean
+      id:
+        type: string
+      livemode:
+        type: boolean
+      lookup_key:
+        type: string
+      metadata:
+        type: object
+      nickname:
+        type: string
+      object:
+        type: string
+      product:
+        properties:
+          active:
+            type: boolean
+          created:
+            type: integer
+          default_price: {}
+          deleted:
+            type: boolean
+          description:
+            type: string
+          features: {}
+          id:
+            type: string
+          images: {}
+          livemode:
+            type: boolean
+          metadata: {}
+          name:
+            type: string
+          object:
+            type: string
+          package_dimensions: {}
+          shippable:
+            type: boolean
+          statement_descriptor:
+            type: string
+          tax_code: {}
+          type:
+            type: string
+          unit_label:
+            type: string
+          updated:
+            type: integer
+          url:
+            type: string
+        type: object
+      recurring:
+        properties:
+          aggregate_usage:
+            type: string
+          interval:
+            type: string
+          interval_count:
+            type: integer
+          trial_period_days:
+            type: integer
+          usage_type:
+            type: string
+        type: object
+      tax_behavior:
+        type: string
+      tiers: {}
+      tiers_mode:
+        type: string
+      transform_quantity: {}
+      type:
+        type: string
+      unit_amount:
+        type: integer
+      unit_amount_decimal:
+        type: string
+    type: object
+  model.StripeProduct:
+    properties:
+      active:
+        type: boolean
+      created:
+        type: integer
+      default_price:
+        properties:
+          active:
+            type: boolean
+          billing_scheme:
+            type: string
+          created:
+            type: integer
+          currency:
+            type: string
+          currency_options: {}
+          custom_unit_amount: {}
+          deleted:
+            type: boolean
+          id:
+            type: string
+          livemode:
+            type: boolean
+          lookup_key:
+            type: string
+          metadata: {}
+          nickname:
+            type: string
+          object:
+            type: string
+          product: {}
+          recurring: {}
+          tax_behavior:
+            type: string
+          tiers: {}
+          tiers_mode:
+            type: string
+          transform_quantity: {}
+          type:
+            type: string
+          unit_amount:
+            type: integer
+          unit_amount_decimal:
+            type: string
+        type: object
+      deleted:
+        type: boolean
+      description:
+        type: string
+      features:
+        items: {}
+        type: array
+      id:
+        type: string
+      images:
+        items: {}
+        type: array
+      livemode:
+        type: boolean
+      metadata:
+        type: object
+      name:
+        type: string
+      object:
+        type: string
+      package_dimensions: {}
+      shippable:
+        type: boolean
+      statement_descriptor:
+        type: string
+      tax_code:
+        properties:
+          description:
+            type: string
+          id:
+            type: string
+          name:
+            type: string
+          object:
+            type: string
+        type: object
+      type:
+        type: string
+      unit_label:
+        type: string
+      updated:
+        type: integer
+      url:
+        type: string
+    type: object
+  model.StripeSubscription:
+    properties:
+      application: {}
+      application_fee_percent:
+        type: integer
+      automatic_tax:
+        properties:
+          enabled:
+            type: boolean
+        type: object
+      billing_cycle_anchor:
+        type: integer
+      billing_thresholds: {}
+      cancel_at:
+        type: integer
+      cancel_at_period_end:
+        type: boolean
+      canceled_at:
+        type: integer
+      cancellation_details:
+        properties:
+          comment:
+            type: string
+          feedback:
+            type: string
+          reason:
+            type: string
+        type: object
+      collection_method:
+        type: string
+      created:
+        type: integer
+      currency:
+        type: string
+      current_period_end:
+        type: integer
+      current_period_start:
+        type: integer
+      customer:
+        properties:
+          address: {}
+          balance:
+            type: integer
+          cash_balance: {}
+          created:
+            type: integer
+          currency:
+            type: string
+          default_source: {}
+          deleted:
+            type: boolean
+          delinquent:
+            type: boolean
+          description:
+            type: string
+          discount: {}
+          email:
+            type: string
+          id:
+            type: string
+          invoice_credit_balance: {}
+          invoice_prefix:
+            type: string
+          invoice_settings: {}
+          livemode:
+            type: boolean
+          metadata: {}
+          name:
+            type: string
+          next_invoice_sequence:
+            type: integer
+          object:
+            type: string
+          phone:
+            type: string
+          preferred_locales: {}
+          shipping: {}
+          sources: {}
+          subscriptions: {}
+          tax: {}
+          tax_exempt:
+            type: string
+          tax_ids: {}
+          test_clock: {}
+        type: object
+      days_until_due:
+        type: integer
+      default_payment_method: {}
+      default_source: {}
+      default_tax_rates:
+        items: {}
+        type: array
+      description:
+        type: string
+      discount: {}
+      ended_at:
+        type: integer
+      id:
+        type: string
+      items:
+        properties:
+          data:
+            items:
+              properties:
+                billing_thresholds: {}
+                created:
+                  type: integer
+                deleted:
+                  type: boolean
+                id:
+                  type: string
+                metadata:
+                  type: object
+                object:
+                  type: string
+                plan:
+                  properties:
+                    active:
+                      type: boolean
+                    aggregate_usage:
+                      type: string
+                    amount:
+                      type: integer
+                    amount_decimal:
+                      type: string
+                    billing_scheme:
+                      type: string
+                    created:
+                      type: integer
+                    currency:
+                      type: string
+                    deleted:
+                      type: boolean
+                    id:
+                      type: string
+                    interval:
+                      type: string
+                    interval_count:
+                      type: integer
+                    livemode:
+                      type: boolean
+                    metadata:
+                      type: object
+                    nickname:
+                      type: string
+                    object:
+                      type: string
+                    product:
+                      properties:
+                        active:
+                          type: boolean
+                        created:
+                          type: integer
+                        default_price: {}
+                        deleted:
+                          type: boolean
+                        description:
+                          type: string
+                        features: {}
+                        id:
+                          type: string
+                        images: {}
+                        livemode:
+                          type: boolean
+                        metadata: {}
+                        name:
+                          type: string
+                        object:
+                          type: string
+                        package_dimensions: {}
+                        shippable:
+                          type: boolean
+                        statement_descriptor:
+                          type: string
+                        tax_code: {}
+                        type:
+                          type: string
+                        unit_label:
+                          type: string
+                        updated:
+                          type: integer
+                        url:
+                          type: string
+                      type: object
+                    tiers: {}
+                    tiers_mode:
+                      type: string
+                    transform_usage: {}
+                    trial_period_days:
+                      type: integer
+                    usage_type:
+                      type: string
+                  type: object
+                price:
+                  properties:
+                    active:
+                      type: boolean
+                    billing_scheme:
+                      type: string
+                    created:
+                      type: integer
+                    currency:
+                      type: string
+                    currency_options: {}
+                    custom_unit_amount: {}
+                    deleted:
+                      type: boolean
+                    id:
+                      type: string
+                    livemode:
+                      type: boolean
+                    lookup_key:
+                      type: string
+                    metadata:
+                      type: object
+                    nickname:
+                      type: string
+                    object:
+                      type: string
+                    product:
+                      properties:
+                        active:
+                          type: boolean
+                        created:
+                          type: integer
+                        default_price: {}
+                        deleted:
+                          type: boolean
+                        description:
+                          type: string
+                        features: {}
+                        id:
+                          type: string
+                        images: {}
+                        livemode:
+                          type: boolean
+                        metadata: {}
+                        name:
+                          type: string
+                        object:
+                          type: string
+                        package_dimensions: {}
+                        shippable:
+                          type: boolean
+                        statement_descriptor:
+                          type: string
+                        tax_code: {}
+                        type:
+                          type: string
+                        unit_label:
+                          type: string
+                        updated:
+                          type: integer
+                        url:
+                          type: string
+                      type: object
+                    recurring:
+                      properties:
+                        aggregate_usage:
+                          type: string
+                        interval:
+                          type: string
+                        interval_count:
+                          type: integer
+                        trial_period_days:
+                          type: integer
+                        usage_type:
+                          type: string
+                      type: object
+                    tax_behavior:
+                      type: string
+                    tiers: {}
+                    tiers_mode:
+                      type: string
+                    transform_quantity: {}
+                    type:
+                      type: string
+                    unit_amount:
+                      type: integer
+                    unit_amount_decimal:
+                      type: string
+                  type: object
+                quantity:
+                  type: integer
+                subscription:
+                  type: string
+                tax_rates:
+                  items: {}
+                  type: array
+              type: object
+            type: array
+          has_more:
+            type: boolean
+          total_count:
+            type: integer
+          url:
+            type: string
+        type: object
+      latest_invoice:
+        properties:
+          account_country:
+            type: string
+          account_name:
+            type: string
+          account_tax_ids: {}
+          amount_due:
+            type: integer
+          amount_paid:
+            type: integer
+          amount_remaining:
+            type: integer
+          amount_shipping:
+            type: integer
+          application: {}
+          application_fee_amount:
+            type: integer
+          attempt_count:
+            type: integer
+          attempted:
+            type: boolean
+          auto_advance:
+            type: boolean
+          automatic_tax:
+            properties:
+              enabled:
+                type: boolean
+              status:
+                type: string
+            type: object
+          billing_reason:
+            type: string
+          charge:
+            properties:
+              amount:
+                type: integer
+              amount_captured:
+                type: integer
+              amount_refunded:
+                type: integer
+              application: {}
+              application_fee: {}
+              application_fee_amount:
+                type: integer
+              authorization_code:
+                type: string
+              balance_transaction: {}
+              billing_details: {}
+              calculated_statement_descriptor:
+                type: string
+              captured:
+                type: boolean
+              created:
+                type: integer
+              currency:
+                type: string
+              customer: {}
+              description:
+                type: string
+              disputed:
+                type: boolean
+              failure_balance_transaction: {}
+              failure_code:
+                type: string
+              failure_message:
+                type: string
+              fraud_details: {}
+              id:
+                type: string
+              invoice: {}
+              level3: {}
+              livemode:
+                type: boolean
+              metadata: {}
+              object:
+                type: string
+              on_behalf_of: {}
+              outcome: {}
+              paid:
+                type: boolean
+              payment_intent: {}
+              payment_method:
+                type: string
+              payment_method_details: {}
+              radar_options: {}
+              receipt_email:
+                type: string
+              receipt_number:
+                type: string
+              receipt_url:
+                type: string
+              refunded:
+                type: boolean
+              refunds: {}
+              review: {}
+              shipping: {}
+              source: {}
+              source_transfer: {}
+              statement_descriptor:
+                type: string
+              statement_descriptor_suffix:
+                type: string
+              status:
+                type: string
+              transfer: {}
+              transfer_data: {}
+              transfer_group:
+                type: string
+            type: object
+          collection_method:
+            type: string
+          created:
+            type: integer
+          currency:
+            type: string
+          custom_fields: {}
+          customer:
+            properties:
+              address: {}
+              balance:
+                type: integer
+              cash_balance: {}
+              created:
+                type: integer
+              currency:
+                type: string
+              default_source: {}
+              deleted:
+                type: boolean
+              delinquent:
+                type: boolean
+              description:
+                type: string
+              discount: {}
+              email:
+                type: string
+              id:
+                type: string
+              invoice_credit_balance: {}
+              invoice_prefix:
+                type: string
+              invoice_settings: {}
+              livemode:
+                type: boolean
+              metadata: {}
+              name:
+                type: string
+              next_invoice_sequence:
+                type: integer
+              object:
+                type: string
+              phone:
+                type: string
+              preferred_locales: {}
+              shipping: {}
+              sources: {}
+              subscriptions: {}
+              tax: {}
+              tax_exempt:
+                type: string
+              tax_ids: {}
+              test_clock: {}
+            type: object
+          customer_address: {}
+          customer_email:
+            type: string
+          customer_name:
+            type: string
+          customer_phone:
+            type: string
+          customer_shipping: {}
+          customer_tax_exempt:
+            type: string
+          customer_tax_ids:
+            items: {}
+            type: array
+          default_payment_method: {}
+          default_source: {}
+          default_tax_rates:
+            items: {}
+            type: array
+          deleted:
+            type: boolean
+          description:
+            type: string
+          discount: {}
+          discounts:
+            items: {}
+            type: array
+          due_date:
+            type: integer
+          effective_at:
+            type: integer
+          ending_balance:
+            type: integer
+          footer:
+            type: string
+          from_invoice: {}
+          hosted_invoice_url:
+            type: string
+          id:
+            type: string
+          invoice_pdf:
+            type: string
+          last_finalization_error: {}
+          latest_revision: {}
+          lines:
+            properties:
+              data:
+                items:
+                  properties:
+                    amount:
+                      type: integer
+                    amount_excluding_tax:
+                      type: integer
+                    currency:
+                      type: string
+                    description:
+                      type: string
+                    discount_amounts:
+                      items: {}
+                      type: array
+                    discountable:
+                      type: boolean
+                    discounts:
+                      items: {}
+                      type: array
+                    id:
+                      type: string
+                    invoice_item: {}
+                    livemode:
+                      type: boolean
+                    metadata:
+                      type: object
+                    object:
+                      type: string
+                    period:
+                      properties:
+                        end:
+                          type: integer
+                        start:
+                          type: integer
+                      type: object
+                    plan:
+                      properties:
+                        active:
+                          type: boolean
+                        aggregate_usage:
+                          type: string
+                        amount:
+                          type: integer
+                        amount_decimal:
+                          type: string
+                        billing_scheme:
+                          type: string
+                        created:
+                          type: integer
+                        currency:
+                          type: string
+                        deleted:
+                          type: boolean
+                        id:
+                          type: string
+                        interval:
+                          type: string
+                        interval_count:
+                          type: integer
+                        livemode:
+                          type: boolean
+                        metadata:
+                          type: object
+                        nickname:
+                          type: string
+                        object:
+                          type: string
+                        product:
+                          properties:
+                            active:
+                              type: boolean
+                            created:
+                              type: integer
+                            default_price: {}
+                            deleted:
+                              type: boolean
+                            description:
+                              type: string
+                            features: {}
+                            id:
+                              type: string
+                            images: {}
+                            livemode:
+                              type: boolean
+                            metadata: {}
+                            name:
+                              type: string
+                            object:
+                              type: string
+                            package_dimensions: {}
+                            shippable:
+                              type: boolean
+                            statement_descriptor:
+                              type: string
+                            tax_code: {}
+                            type:
+                              type: string
+                            unit_label:
+                              type: string
+                            updated:
+                              type: integer
+                            url:
+                              type: string
+                          type: object
+                        tiers: {}
+                        tiers_mode:
+                          type: string
+                        transform_usage: {}
+                        trial_period_days:
+                          type: integer
+                        usage_type:
+                          type: string
+                      type: object
+                    price:
+                      properties:
+                        active:
+                          type: boolean
+                        billing_scheme:
+                          type: string
+                        created:
+                          type: integer
+                        currency:
+                          type: string
+                        currency_options: {}
+                        custom_unit_amount: {}
+                        deleted:
+                          type: boolean
+                        id:
+                          type: string
+                        livemode:
+                          type: boolean
+                        lookup_key:
+                          type: string
+                        metadata:
+                          type: object
+                        nickname:
+                          type: string
+                        object:
+                          type: string
+                        product:
+                          properties:
+                            active:
+                              type: boolean
+                            created:
+                              type: integer
+                            default_price: {}
+                            deleted:
+                              type: boolean
+                            description:
+                              type: string
+                            features: {}
+                            id:
+                              type: string
+                            images: {}
+                            livemode:
+                              type: boolean
+                            metadata: {}
+                            name:
+                              type: string
+                            object:
+                              type: string
+                            package_dimensions: {}
+                            shippable:
+                              type: boolean
+                            statement_descriptor:
+                              type: string
+                            tax_code: {}
+                            type:
+                              type: string
+                            unit_label:
+                              type: string
+                            updated:
+                              type: integer
+                            url:
+                              type: string
+                          type: object
+                        recurring:
+                          properties:
+                            aggregate_usage:
+                              type: string
+                            interval:
+                              type: string
+                            interval_count:
+                              type: integer
+                            trial_period_days:
+                              type: integer
+                            usage_type:
+                              type: string
+                          type: object
+                        tax_behavior:
+                          type: string
+                        tiers: {}
+                        tiers_mode:
+                          type: string
+                        transform_quantity: {}
+                        type:
+                          type: string
+                        unit_amount:
+                          type: integer
+                        unit_amount_decimal:
+                          type: string
+                      type: object
+                    proration:
+                      type: boolean
+                    proration_details:
+                      properties:
+                        credited_items: {}
+                      type: object
+                    quantity:
+                      type: integer
+                    subscription:
+                      properties:
+                        application: {}
+                        application_fee_percent:
+                          type: integer
+                        automatic_tax: {}
+                        billing_cycle_anchor:
+                          type: integer
+                        billing_thresholds: {}
+                        cancel_at:
+                          type: integer
+                        cancel_at_period_end:
+                          type: boolean
+                        canceled_at:
+                          type: integer
+                        cancellation_details: {}
+                        collection_method:
+                          type: string
+                        created:
+                          type: integer
+                        currency:
+                          type: string
+                        current_period_end:
+                          type: integer
+                        current_period_start:
+                          type: integer
+                        customer: {}
+                        days_until_due:
+                          type: integer
+                        default_payment_method: {}
+                        default_source: {}
+                        default_tax_rates: {}
+                        description:
+                          type: string
+                        discount: {}
+                        ended_at:
+                          type: integer
+                        id:
+                          type: string
+                        items: {}
+                        latest_invoice: {}
+                        livemode:
+                          type: boolean
+                        metadata: {}
+                        next_pending_invoice_item_invoice:
+                          type: integer
+                        object:
+                          type: string
+                        on_behalf_of: {}
+                        pause_collection: {}
+                        payment_settings: {}
+                        pending_invoice_item_interval: {}
+                        pending_setup_intent: {}
+                        pending_update: {}
+                        schedule: {}
+                        start_date:
+                          type: integer
+                        status:
+                          type: string
+                        test_clock: {}
+                        transfer_data: {}
+                        trial_end:
+                          type: integer
+                        trial_settings: {}
+                        trial_start:
+                          type: integer
+                      type: object
+                    subscription_item:
+                      properties:
+                        billing_thresholds: {}
+                        created:
+                          type: integer
+                        deleted:
+                          type: boolean
+                        id:
+                          type: string
+                        metadata: {}
+                        object:
+                          type: string
+                        plan: {}
+                        price: {}
+                        quantity:
+                          type: integer
+                        subscription:
+                          type: string
+                        tax_rates: {}
+                      type: object
+                    tax_amounts:
+                      items: {}
+                      type: array
+                    tax_rates:
+                      items: {}
+                      type: array
+                    type:
+                      type: string
+                    unit_amount_excluding_tax:
+                      type: string
+                  type: object
+                type: array
+              has_more:
+                type: boolean
+              total_count:
+                type: integer
+              url:
+                type: string
+            type: object
+          livemode:
+            type: boolean
+          metadata:
+            type: object
+          next_payment_attempt:
+            type: integer
+          number:
+            type: string
+          object:
+            type: string
+          on_behalf_of: {}
+          paid:
+            type: boolean
+          paid_out_of_band:
+            type: boolean
+          payment_intent:
+            properties:
+              amount:
+                type: integer
+              amount_capturable:
+                type: integer
+              amount_details:
+                properties:
+                  tip:
+                    properties:
+                      amount:
+                        type: integer
+                    type: object
+                type: object
+              amount_received:
+                type: integer
+              application: {}
+              application_fee_amount:
+                type: integer
+              automatic_payment_methods: {}
+              canceled_at:
+                type: integer
+              cancellation_reason:
+                type: string
+              capture_method:
+                type: string
+              client_secret:
+                type: string
+              confirmation_method:
+                type: string
+              created:
+                type: integer
+              currency:
+                type: string
+              customer:
+                properties:
+                  address: {}
+                  balance:
+                    type: integer
+                  cash_balance: {}
+                  created:
+                    type: integer
+                  currency:
+                    type: string
+                  default_source: {}
+                  deleted:
+                    type: boolean
+                  delinquent:
+                    type: boolean
+                  description:
+                    type: string
+                  discount: {}
+                  email:
+                    type: string
+                  id:
+                    type: string
+                  invoice_credit_balance: {}
+                  invoice_prefix:
+                    type: string
+                  invoice_settings: {}
+                  livemode:
+                    type: boolean
+                  metadata: {}
+                  name:
+                    type: string
+                  next_invoice_sequence:
+                    type: integer
+                  object:
+                    type: string
+                  phone:
+                    type: string
+                  preferred_locales: {}
+                  shipping: {}
+                  sources: {}
+                  subscriptions: {}
+                  tax: {}
+                  tax_exempt:
+                    type: string
+                  tax_ids: {}
+                  test_clock: {}
+                type: object
+              description:
+                type: string
+              id:
+                type: string
+              invoice:
+                properties:
+                  account_country:
+                    type: string
+                  account_name:
+                    type: string
+                  account_tax_ids: {}
+                  amount_due:
+                    type: integer
+                  amount_paid:
+                    type: integer
+                  amount_remaining:
+                    type: integer
+                  amount_shipping:
+                    type: integer
+                  application: {}
+                  application_fee_amount:
+                    type: integer
+                  attempt_count:
+                    type: integer
+                  attempted:
+                    type: boolean
+                  auto_advance:
+                    type: boolean
+                  automatic_tax: {}
+                  billing_reason:
+                    type: string
+                  charge: {}
+                  collection_method:
+                    type: string
+                  created:
+                    type: integer
+                  currency:
+                    type: string
+                  custom_fields: {}
+                  customer: {}
+                  customer_address: {}
+                  customer_email:
+                    type: string
+                  customer_name:
+                    type: string
+                  customer_phone:
+                    type: string
+                  customer_shipping: {}
+                  customer_tax_exempt: {}
+                  customer_tax_ids: {}
+                  default_payment_method: {}
+                  default_source: {}
+                  default_tax_rates: {}
+                  deleted:
+                    type: boolean
+                  description:
+                    type: string
+                  discount: {}
+                  discounts: {}
+                  due_date:
+                    type: integer
+                  effective_at:
+                    type: integer
+                  ending_balance:
+                    type: integer
+                  footer:
+                    type: string
+                  from_invoice: {}
+                  hosted_invoice_url:
+                    type: string
+                  id:
+                    type: string
+                  invoice_pdf:
+                    type: string
+                  last_finalization_error: {}
+                  latest_revision: {}
+                  lines: {}
+                  livemode:
+                    type: boolean
+                  metadata: {}
+                  next_payment_attempt:
+                    type: integer
+                  number:
+                    type: string
+                  object:
+                    type: string
+                  on_behalf_of: {}
+                  paid:
+                    type: boolean
+                  paid_out_of_band:
+                    type: boolean
+                  payment_intent: {}
+                  payment_settings: {}
+                  period_end:
+                    type: integer
+                  period_start:
+                    type: integer
+                  post_payment_credit_notes_amount:
+                    type: integer
+                  pre_payment_credit_notes_amount:
+                    type: integer
+                  quote: {}
+                  receipt_number:
+                    type: string
+                  rendering: {}
+                  rendering_options: {}
+                  shipping_cost: {}
+                  shipping_details: {}
+                  starting_balance:
+                    type: integer
+                  statement_descriptor:
+                    type: string
+                  status:
+                    type: string
+                  status_transitions: {}
+                  subscription: {}
+                  subscription_details: {}
+                  subscription_proration_date:
+                    type: integer
+                  subtotal:
+                    type: integer
+                  subtotal_excluding_tax:
+                    type: integer
+                  tax:
+                    type: integer
+                  test_clock: {}
+                  threshold_reason: {}
+                  total:
+                    type: integer
+                  total_discount_amounts: {}
+                  total_excluding_tax:
+                    type: integer
+                  total_tax_amounts: {}
+                  transfer_data: {}
+                  webhooks_delivered_at:
+                    type: integer
+                type: object
+              last_payment_error: {}
+              latest_charge:
+                properties:
+                  amount:
+                    type: integer
+                  amount_captured:
+                    type: integer
+                  amount_refunded:
+                    type: integer
+                  application: {}
+                  application_fee: {}
+                  application_fee_amount:
+                    type: integer
+                  authorization_code:
+                    type: string
+                  balance_transaction: {}
+                  billing_details: {}
+                  calculated_statement_descriptor:
+                    type: string
+                  captured:
+                    type: boolean
+                  created:
+                    type: integer
+                  currency:
+                    type: string
+                  customer: {}
+                  description:
+                    type: string
+                  disputed:
+                    type: boolean
+                  failure_balance_transaction: {}
+                  failure_code:
+                    type: string
+                  failure_message:
+                    type: string
+                  fraud_details: {}
+                  id:
+                    type: string
+                  invoice: {}
+                  level3: {}
+                  livemode:
+                    type: boolean
+                  metadata: {}
+                  object:
+                    type: string
+                  on_behalf_of: {}
+                  outcome: {}
+                  paid:
+                    type: boolean
+                  payment_intent: {}
+                  payment_method:
+                    type: string
+                  payment_method_details: {}
+                  radar_options: {}
+                  receipt_email:
+                    type: string
+                  receipt_number:
+                    type: string
+                  receipt_url:
+                    type: string
+                  refunded:
+                    type: boolean
+                  refunds: {}
+                  review: {}
+                  shipping: {}
+                  source: {}
+                  source_transfer: {}
+                  statement_descriptor:
+                    type: string
+                  statement_descriptor_suffix:
+                    type: string
+                  status:
+                    type: string
+                  transfer: {}
+                  transfer_data: {}
+                  transfer_group:
+                    type: string
+                type: object
+              livemode:
+                type: boolean
+              metadata:
+                type: object
+              next_action: {}
+              object:
+                type: string
+              on_behalf_of: {}
+              payment_method: {}
+              payment_method_configuration_details: {}
+              payment_method_options:
+                properties:
+                  acss_debit: {}
+                  affirm: {}
+                  afterpay_clearpay: {}
+                  alipay: {}
+                  au_becs_debit: {}
+                  bacs_debit: {}
+                  bancontact: {}
+                  blik: {}
+                  boleto: {}
+                  card:
+                    properties:
+                      capture_method:
+                        type: string
+                      installments: {}
+                      mandate_options: {}
+                      network:
+                        type: string
+                      request_extended_authorization:
+                        type: string
+                      request_incremental_authorization:
+                        type: string
+                      request_multicapture:
+                        type: string
+                      request_overcapture:
+                        type: string
+                      request_three_d_secure:
+                        type: string
+                      setup_future_usage:
+                        type: string
+                      statement_descriptor_suffix_kana:
+                        type: string
+                      statement_descriptor_suffix_kanji:
+                        type: string
+                    type: object
+                  card_present: {}
+                  cashapp: {}
+                  customer_balance: {}
+                  eps: {}
+                  fpx: {}
+                  giropay: {}
+                  grabpay: {}
+                  ideal: {}
+                  interac_present: {}
+                  klarna: {}
+                  konbini: {}
+                  link:
+                    properties:
+                      capture_method:
+                        type: string
+                      persistent_token:
+                        type: string
+                      setup_future_usage:
+                        type: string
+                    type: object
+                  oxxo: {}
+                  p24: {}
+                  paynow: {}
+                  paypal: {}
+                  pix: {}
+                  promptpay: {}
+                  sepa_debit: {}
+                  sofort: {}
+                  us_bank_account: {}
+                  wechat_pay: {}
+                  zip: {}
+                type: object
+              payment_method_types:
+                items:
+                  type: string
+                type: array
+              processing: {}
+              receipt_email:
+                type: string
+              review: {}
+              setup_future_usage:
+                type: string
+              shipping: {}
+              source:
+                type: string
+              statement_descriptor:
+                type: string
+              statement_descriptor_suffix:
+                type: string
+              status:
+                type: string
+              transfer_data: {}
+              transfer_group:
+                type: string
+            type: object
+          payment_settings:
+            properties:
+              default_mandate:
+                type: string
+              payment_method_options: {}
+              payment_method_types: {}
+            type: object
+          period_end:
+            type: integer
+          period_start:
+            type: integer
+          post_payment_credit_notes_amount:
+            type: integer
+          pre_payment_credit_notes_amount:
+            type: integer
+          quote: {}
+          receipt_number:
+            type: string
+          rendering: {}
+          rendering_options: {}
+          shipping_cost: {}
+          shipping_details: {}
+          starting_balance:
+            type: integer
+          statement_descriptor:
+            type: string
+          status:
+            type: string
+          status_transitions:
+            properties:
+              finalized_at:
+                type: integer
+              marked_uncollectible_at:
+                type: integer
+              paid_at:
+                type: integer
+              voided_at:
+                type: integer
+            type: object
+          subscription:
+            properties:
+              application: {}
+              application_fee_percent:
+                type: integer
+              automatic_tax: {}
+              billing_cycle_anchor:
+                type: integer
+              billing_thresholds: {}
+              cancel_at:
+                type: integer
+              cancel_at_period_end:
+                type: boolean
+              canceled_at:
+                type: integer
+              cancellation_details: {}
+              collection_method:
+                type: string
+              created:
+                type: integer
+              currency:
+                type: string
+              current_period_end:
+                type: integer
+              current_period_start:
+                type: integer
+              customer: {}
+              days_until_due:
+                type: integer
+              default_payment_method: {}
+              default_source: {}
+              default_tax_rates: {}
+              description:
+                type: string
+              discount: {}
+              ended_at:
+                type: integer
+              id:
+                type: string
+              items: {}
+              latest_invoice: {}
+              livemode:
+                type: boolean
+              metadata: {}
+              next_pending_invoice_item_invoice:
+                type: integer
+              object:
+                type: string
+              on_behalf_of: {}
+              pause_collection: {}
+              payment_settings: {}
+              pending_invoice_item_interval: {}
+              pending_setup_intent: {}
+              pending_update: {}
+              schedule: {}
+              start_date:
+                type: integer
+              status:
+                type: string
+              test_clock: {}
+              transfer_data: {}
+              trial_end:
+                type: integer
+              trial_settings: {}
+              trial_start:
+                type: integer
+            type: object
+          subscription_details:
+            properties:
+              metadata:
+                type: object
+            type: object
+          subscription_proration_date:
+            type: integer
+          subtotal:
+            type: integer
+          subtotal_excluding_tax:
+            type: integer
+          tax:
+            type: integer
+          test_clock: {}
+          threshold_reason: {}
+          total:
+            type: integer
+          total_discount_amounts:
+            items: {}
+            type: array
+          total_excluding_tax:
+            type: integer
+          total_tax_amounts:
+            items: {}
+            type: array
+          transfer_data: {}
+          webhooks_delivered_at:
+            type: integer
+        type: object
+      livemode:
+        type: boolean
+      metadata:
+        type: object
+      next_pending_invoice_item_invoice:
+        type: integer
+      object:
+        type: string
+      on_behalf_of: {}
+      pause_collection: {}
+      payment_settings:
+        properties:
+          payment_method_options: {}
+          payment_method_types: {}
+          save_default_payment_method:
+            type: string
+        type: object
+      pending_invoice_item_interval: {}
+      pending_setup_intent: {}
+      pending_update: {}
+      schedule: {}
+      start_date:
+        type: integer
+      status:
+        type: string
+      test_clock: {}
+      transfer_data: {}
+      trial_end:
+        type: integer
+      trial_settings:
+        properties:
+          end_behavior:
+            properties:
+              missing_payment_method:
+                type: string
+            type: object
+        type: object
+      trial_start:
+        type: integer
+    type: object
+  model.StripeSubscriptionBillingCycleAnchorType:
+    enum:
+    - now
+    - unchanged
+    type: string
+    x-enum-varnames:
+    - StripeSubscriptionBillingCycleAnchorTypeNow
+    - StripeSubscriptionBillingCycleAnchorTypeUnchanged
+  model.StripeSubscriptionProrationBehaviorType:
+    enum:
+    - always_invoice
+    - create_prorations
+    - none
+    type: string
+    x-enum-varnames:
+    - StripeSubscriptionProrationBehaviorTypeAlwaysInvoice
+    - StripeSubscriptionProrationBehaviorTypeCreateProrations
+    - StripeSubscriptionProrationBehaviorTypeNone
+  model.StripeSubscriptionResumeRequest:
+    properties:
+      billing_cycle_anchor:
+        $ref: '#/definitions/model.StripeSubscriptionBillingCycleAnchorType'
+      proration_behavior:
+        $ref: '#/definitions/model.StripeSubscriptionProrationBehaviorType'
+    type: object
+  model.UserEmailInput:
+    properties:
+      email:
+        maxLength: 64
+        type: string
+    required:
+    - email
+    type: object
+  model.UserNewPasswordInput:
+    properties:
+      code:
+        maxLength: 8
+        minLength: 8
+        type: string
+      password:
+        maxLength: 64
+        minLength: 8
+        type: string
+    required:
+    - code
+    - password
+    type: object
+  model.UserResponse:
+    properties:
+      customer_id:
+        type: string
+      full_name:
+        type: string
+      id:
+        type: string
+      role:
+        $ref: '#/definitions/model.UserRole'
+    required:
+    - full_name
+    type: object
+  model.UserRole:
+    enum:
+    - admin
+    - member
+    type: string
+    x-enum-varnames:
+    - UserRoleAdmin
+    - UserRoleMember
+  model.UserSignInInput:
+    properties:
+      email:
+        maxLength: 64
+        type: string
+      password:
+        maxLength: 64
+        minLength: 8
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  model.UserSignUpInput:
+    properties:
+      email:
+        maxLength: 64
+        type: string
+      full_name:
+        type: string
+      password:
+        maxLength: 64
+        minLength: 8
+        type: string
+      password_confirmation:
+        maxLength: 64
+        minLength: 8
+        type: string
+    required:
+    - email
+    - full_name
+    - password
+    - password_confirmation
+    type: object
+  model.UserUpdateFullNameRequest:
+    properties:
+      full_name:
+        type: string
+    required:
+    - full_name
+    type: object
+  model.UserWhoAmIResponse:
+    properties:
+      confirm:
+        type: boolean
+      created_at:
+        type: string
+      customer_id:
+        type: string
+      email:
+        type: string
+      full_name:
+        type: string
+      id:
+        type: string
+      mau_limit:
+        type: integer
+      mau_usage:
+        type: integer
+      price_id:
+        type: string
+      role:
+        $ref: '#/definitions/model.UserRole'
+      subscription_finish:
+        type: integer
+      subscription_id:
+        type: string
+      subscription_start:
+        type: integer
+      subscription_status:
+        type: string
+    type: object
+  model.WidgetStatistic:
+    properties:
+      reactions:
+        type: integer
+      variants:
+        additionalProperties:
+          type: integer
+        type: object
+    type: object
+info:
+  contact: {}
+  description: API Server for story sdk
+  title: Backend API for StorySDK
+  version: "1.0"
+paths:
+  /api/v1/analytics/report:
+    get:
+      consumes:
+      - application/json
+      description: |-
+        App Report
+        Return the number of reactions for the app by defined unit
+      parameters:
+      - description: Start Date
+        format: date
+        in: query
+        name: start_date
+        required: true
+        type: string
+      - description: End Date
+        format: date
+        in: query
+        name: end_date
+        required: true
+        type: string
+      - description: Unit
+        enum:
+        - locale
+        - country
+        - device
+        - os
+        - app
+        in: query
+        name: unit
+        required: true
+        type: string
+      - description: App ID. If not provided, all the user's apps will be used
+        in: query
+        name: app_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.AnalyticsReportItem'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: App Report
+      tags:
+      - analytics
+  /api/v1/analytics/users:
+    get:
+      consumes:
+      - application/json
+      description: |-
+        Users Analytics
+        Return the number of active users for MAU, WAU, DAU charts
+      parameters:
+      - description: Start Date
+        format: date
+        in: query
+        name: start_date
+        required: true
+        type: string
+      - description: End Date
+        format: date
+        in: query
+        name: end_date
+        required: true
+        type: string
+      - description: Interval
+        enum:
+        - day
+        - week
+        - month
+        in: query
+        name: interval
+        required: true
+        type: string
+      - description: App ID. If not provided, all the user's apps will be used
+        in: query
+        name: app_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.AnalyticsUsersUnit'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Users Analytics
+      tags:
+      - analytics
+  /api/v1/analytics/widgets/{story_id}:
+    get:
+      consumes:
+      - application/json
+      description: |-
+        Widgtes Report
+        Return the number of reactions for the widgets by defined story
+      parameters:
+      - description: Story ID
+        in: path
+        name: story_id
+        required: true
+        type: string
+      - description: Start Date
+        format: date
+        in: query
+        name: start_date
+        required: true
+        type: string
+      - description: End Date
+        format: date
+        in: query
+        name: end_date
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  additionalProperties:
+                    $ref: '#/definitions/model.WidgetStatistic'
+                  type: object
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Widgets Analytics
+      tags:
+      - analytics
+  /api/v1/apps:
+    get:
+      consumes:
+      - application/json
+      description: index app
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.App'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: App Index
+      tags:
+      - app
+    post:
+      consumes:
+      - application/json
+      description: create api
+      parameters:
+      - description: api create info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.AppInputCreate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.App'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: App Create
+      tags:
+      - app
+  /api/v1/apps/{app_id}:
+    delete:
+      consumes:
+      - application/json
+      description: delete app
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: App Delete
+      tags:
+      - app
+    get:
+      consumes:
+      - application/json
+      description: show app
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.AppShowWithUserData'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: App Show
+      tags:
+      - app
+    put:
+      consumes:
+      - application/json
+      description: update app
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: app update info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.AppInputUpdate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: App Update
+      tags:
+      - app
+  /api/v1/apps/{app_id}/collaborations:
+    get:
+      consumes:
+      - application/json
+      description: index collaboration
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.Collaboration'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Collaboration Index
+      tags:
+      - collaboration
+    post:
+      consumes:
+      - application/json
+      description: create collaboration
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: create params
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.CollaborationInputCreate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.CollaboratorResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Collaboration Create
+      tags:
+      - collaboration
+  /api/v1/apps/{app_id}/collaborations/{collaboration_id}:
+    delete:
+      consumes:
+      - application/json
+      description: delete collaboration
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Collaboration ID
+        in: path
+        name: collaboration_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Collaboration Delete
+      tags:
+      - collaboration
+    put:
+      consumes:
+      - application/json
+      description: update collaboration
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Collaboration ID
+        in: path
+        name: collaboration_id
+        required: true
+        type: string
+      - description: update params
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.CollaborationInputUpdate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.CollaboratorResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Collaboration Update
+      tags:
+      - collaboration
+  /api/v1/apps/{app_id}/collaborations/{collaboration_id}/confirm:
+    get:
+      consumes:
+      - application/json
+      description: confirm collaboration
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Collaboration ID
+        in: path
+        name: collaboration_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: Collaboration Confirm
+      tags:
+      - collaboration
+  /api/v1/apps/{app_id}/collaborations/{collaboration_id}/decline:
+    get:
+      consumes:
+      - application/json
+      description: decline collaboration
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Collaboration ID
+        in: path
+        name: collaboration_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: Collaboration Decline
+      tags:
+      - collaboration
+  /api/v1/apps/{app_id}/collaborations/{collaboration_id}/resend:
+    get:
+      consumes:
+      - application/json
+      description: resend collaboration
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Collaboration ID
+        in: path
+        name: collaboration_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: CollaborationResend
+      tags:
+      - collaboration
+  /api/v1/apps/{app_id}/groups:
+    get:
+      consumes:
+      - application/json
+      description: index group
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Show statistic
+        in: query
+        name: statistic
+        type: boolean
+      - description: Date from RFC3339
+        in: query
+        name: date_from
+        type: string
+      - description: Date to RFC3339
+        in: query
+        name: date_to
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.Group'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Group Index
+      tags:
+      - group
+    post:
+      consumes:
+      - application/json
+      description: create group
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: group create info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.GroupInputCreate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Group'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Group Create
+      tags:
+      - group
+  /api/v1/apps/{app_id}/groups/{group_id}:
+    delete:
+      consumes:
+      - application/json
+      description: delete group
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Group Delete
+      tags:
+      - group
+    get:
+      consumes:
+      - application/json
+      description: show group
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: Show statistic
+        in: query
+        name: statistic
+        type: boolean
+      - description: Date from RFC3339
+        in: query
+        name: date_from
+        type: string
+      - description: Date to RFC3339
+        in: query
+        name: date_to
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Group'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Group Show
+      tags:
+      - group
+    put:
+      consumes:
+      - application/json
+      description: update group
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: group update info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.GroupInputUpdate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Group'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Group Update
+      tags:
+      - group
+  /api/v1/apps/{app_id}/groups/{group_id}/stories:
+    get:
+      consumes:
+      - application/json
+      description: index story
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: Show statistic
+        in: query
+        name: statistic
+        type: boolean
+      - description: Date from RFC3339
+        in: query
+        name: date_from
+        type: string
+      - description: Date to RFC3339
+        in: query
+        name: date_to
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.Story'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Story Index
+      tags:
+      - story
+    post:
+      consumes:
+      - application/json
+      description: create story
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: story create info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.StoryInputCreate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Story'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Story Create
+      tags:
+      - story
+  /api/v1/apps/{app_id}/groups/{group_id}/stories/{story_id}:
+    delete:
+      consumes:
+      - application/json
+      description: delete story
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: Story ID
+        in: path
+        name: story_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Story Delete
+      tags:
+      - story
+    get:
+      consumes:
+      - application/json
+      description: show story
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: Story ID
+        in: path
+        name: story_id
+        required: true
+        type: string
+      - description: Show statistic
+        in: query
+        name: statistic
+        type: boolean
+      - description: Date from RFC3339
+        in: query
+        name: date_from
+        type: string
+      - description: Date to RFC3339
+        in: query
+        name: date_to
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Story'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Story Show
+      tags:
+      - story
+    put:
+      consumes:
+      - application/json
+      description: update story
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: Story ID
+        in: path
+        name: story_id
+        required: true
+        type: string
+      - description: story update info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.StoryInputUpdate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Story'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Story Update
+      tags:
+      - story
+  /api/v1/apps/{app_id}/groups/{group_id}/stories/update-statuses:
+    post:
+      consumes:
+      - application/json
+      description: update story statuses
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: status
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.StoryUpdateStatusesRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Story Update Statuses
+      tags:
+      - story
+  /api/v1/apps/stories_count:
+    get:
+      consumes:
+      - application/json
+      description: stories count
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.AppStoriesCountResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: App Stories Count
+      tags:
+      - app
+  /api/v1/auth/confirm-email/{code}:
+    get:
+      consumes:
+      - application/json
+      description: confirm email user
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: User ConfirmEmail
+      tags:
+      - auth
+  /api/v1/auth/google_callback:
+    get:
+      consumes:
+      - application/json
+      description: google callback user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.AuthTokenWithUserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: User GoogleCallback
+      tags:
+      - auth
+  /api/v1/auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: delete refresh token
+      parameters:
+      - description: delete info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.AuthTokenRefreshInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: User Logout
+      tags:
+      - auth
+  /api/v1/auth/microsoft_callback:
+    get:
+      consumes:
+      - application/json
+      description: microsoft callback user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.AuthTokenWithUserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: User MicrosoftCallback
+      tags:
+      - auth
+  /api/v1/auth/new-password:
+    post:
+      consumes:
+      - application/json
+      description: new password
+      parameters:
+      - description: new password info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.UserNewPasswordInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.AuthTokenWithUserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: New user password
+      tags:
+      - auth
+  /api/v1/auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: update refresh token
+      parameters:
+      - description: refresh info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.AuthTokenRefreshInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.AuthTokenWithUserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Refresh User Token
+      tags:
+      - auth
+  /api/v1/auth/resend-confirm-email:
+    post:
+      consumes:
+      - application/json
+      description: resend confirm email
+      parameters:
+      - description: user email
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.UserEmailInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: User Resend Confirm Email
+      tags:
+      - auth
+  /api/v1/auth/reset-password:
+    post:
+      consumes:
+      - application/json
+      description: reset password
+      parameters:
+      - description: reset password info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.UserEmailInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: Reset user password
+      tags:
+      - auth
+  /api/v1/auth/sign-in:
+    post:
+      consumes:
+      - application/json
+      description: login user
+      parameters:
+      - description: sign in info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.UserSignInInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.AuthTokenWithUserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: User SignIn
+      tags:
+      - auth
+  /api/v1/auth/sign-up:
+    post:
+      consumes:
+      - application/json
+      description: create user
+      parameters:
+      - description: sign up info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.UserSignUpInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.AuthTokenWithUserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: User SignUp
+      tags:
+      - auth
+  /api/v1/group_templates:
+    get:
+      consumes:
+      - application/json
+      description: index group template
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.Group'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: GroupTemplate Index
+      tags:
+      - groupTemplate
+    post:
+      consumes:
+      - application/json
+      description: create group template
+      parameters:
+      - description: group template create info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.GroupInputCreate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Group'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: GroupTemplate Create
+      tags:
+      - groupTemplate
+  /api/v1/group_templates/{group_template_id}:
+    delete:
+      consumes:
+      - application/json
+      description: delete group template
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_template_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: GroupTemplate Delete
+      tags:
+      - groupTemplate
+    get:
+      consumes:
+      - application/json
+      description: show group template
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_template_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Group'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: GroupTemplate Show
+      tags:
+      - groupTemplate
+    put:
+      consumes:
+      - application/json
+      description: update group template
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_template_id
+        required: true
+        type: string
+      - description: group update info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.GroupInputUpdate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Group'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: GroupTemplate Update
+      tags:
+      - groupTemplate
+  /api/v1/group_templates/{group_template_id}/group_template_stories:
+    get:
+      consumes:
+      - application/json
+      description: index group template story
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_template_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.Story'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: GroupTemplateStory Index
+      tags:
+      - groupTemplateStory
+    post:
+      consumes:
+      - application/json
+      description: create group template story
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_template_id
+        required: true
+        type: string
+      - description: group template story create info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.StoryInputCreate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Story'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: GroupTemplateStory Create
+      tags:
+      - groupTemplateStory
+  /api/v1/group_templates/{group_template_id}/group_template_stories/{group_template_story_id}:
+    delete:
+      consumes:
+      - application/json
+      description: delete group template story
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_template_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: GroupTemplateStory Delete
+      tags:
+      - groupTemplateStory
+    get:
+      consumes:
+      - application/json
+      description: show group template story
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_template_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Story'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: GroupTemplateStory Show
+      tags:
+      - groupTemplateStory
+    put:
+      consumes:
+      - application/json
+      description: update group template story
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_template_id
+        required: true
+        type: string
+      - description: group template story update info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.StoryInputUpdate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.Story'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: GroupTemplateStory Update
+      tags:
+      - groupTemplateStory
+  /api/v1/group_templates/{group_template_id}/group_template_stories/update-statuses:
+    post:
+      consumes:
+      - application/json
+      description: update story statuses
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_template_id
+        required: true
+        type: string
+      - description: status
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.StoryUpdateStatusesRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Story Update Statuses
+      tags:
+      - story
+  /api/v1/reactions:
+    post:
+      consumes:
+      - application/json
+      description: create reaction
+      parameters:
+      - description: group create info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.ReactionInputCreate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  additionalProperties:
+                    type: number
+                  type: object
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Reaction Create
+      tags:
+      - reaction
+  /api/v1/shorts:
+    post:
+      consumes:
+      - application/json
+      description: create short
+      parameters:
+      - description: short create info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.ShortInputCreate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.ShortInputCreate'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Short Create
+      tags:
+      - short
+  /api/v1/shorts/{id}:
+    get:
+      consumes:
+      - multipart/form-data
+      description: show short
+      parameters:
+      - description: Short ID
+        in: path
+        name: short_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.ShortResponse'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Short Show
+      tags:
+      - short
+  /api/v1/static/html2img:
+    post:
+      consumes:
+      - application/json
+      description: html to img
+      parameters:
+      - description: html info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/browser.Html2Image'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  type: string
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: HTML to image
+      tags:
+      - static
+  /api/v1/static/locales:
+    get:
+      consumes:
+      - application/json
+      description: static locales
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.Locale'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: Locales Preview
+      tags:
+      - static
+  /api/v1/storages:
+    post:
+      consumes:
+      - multipart/form-data
+      description: create storage
+      parameters:
+      - in: formData
+        name: path
+        type: string
+      - description: file
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.StorageResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Storage Create
+      tags:
+      - storage
+  /api/v1/storages/{storage_id}:
+    delete:
+      consumes:
+      - multipart/form-data
+      description: delete storage
+      parameters:
+      - description: Storage ID
+        in: path
+        name: storage_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Storage Delete
+      tags:
+      - storage
+    get:
+      consumes:
+      - multipart/form-data
+      description: show storage
+      parameters:
+      - description: Storage ID
+        in: path
+        name: storage_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.StorageResponse'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Storage Show
+      tags:
+      - storage
+    put:
+      consumes:
+      - multipart/form-data
+      description: update storage
+      parameters:
+      - description: Storage ID
+        in: path
+        name: storage_id
+        required: true
+        type: string
+      - in: formData
+        name: path
+        type: string
+      - description: file
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.StorageResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Storage Update
+      tags:
+      - storage
+  /api/v1/stripe/checkout_session:
+    post:
+      consumes:
+      - application/json
+      description: checkout session
+      parameters:
+      - description: checkout session
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreateStripeCheckoutSessionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.CreateStripeCheckoutSessionResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Stripe checkout session
+      tags:
+      - stripe
+  /api/v1/stripe/customer:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve Stripe Customer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.StripeCustomer'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Stripe customer
+      tags:
+      - stripe
+  /api/v1/stripe/payment_methods:
+    get:
+      consumes:
+      - application/json
+      description: Returns a list of PaymentMethods for the authenticated user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.StripePaymentMethod'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Stripe payment methods
+      tags:
+      - stripe
+  /api/v1/stripe/product:
+    get:
+      consumes:
+      - application/json
+      description: Get Stripe Product for MAU Subscription
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.StripeProduct'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: MAU Product
+      tags:
+      - stripe
+  /api/v1/stripe/products/:product_id/prices:
+    get:
+      consumes:
+      - application/json
+      description: Get Stripe Prices for Product
+      parameters:
+      - description: Product ID
+        in: path
+        name: product_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.StripePrice'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: Stripe prices
+      tags:
+      - stripe
+  /api/v1/stripe/subscriptions:
+    get:
+      consumes:
+      - application/json
+      description: Get Stripe Subscriptions for the authenticated user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.StripeSubscription'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: Stripe subscriptions
+      tags:
+      - stripe
+    post:
+      consumes:
+      - application/json
+      description: create subscription
+      parameters:
+      - description: create subscription
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreateStripeSubscriptionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.StripeSubscription'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Stripe create subscription
+      tags:
+      - stripe
+  /api/v1/stripe/subscriptions/:subscription_id:
+    get:
+      consumes:
+      - application/json
+      description: Get Stripe Subscription for the authenticated user by ID
+      parameters:
+      - description: Subscription ID
+        in: path
+        name: subscription_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.StripeSubscription'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      summary: Stripe subscription
+      tags:
+      - stripe
+  /api/v1/stripe/subscriptions/:subscription_id/cancel:
+    delete:
+      consumes:
+      - application/json
+      description: cancel subscription
+      parameters:
+      - description: Subscription ID
+        in: path
+        name: subscription_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.StripeSubscription'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Stripe cancel subscription
+      tags:
+      - stripe
+  /api/v1/stripe/subscriptions/:subscription_id/pause:
+    get:
+      consumes:
+      - application/json
+      description: pause subscription
+      parameters:
+      - description: Subscription ID
+        in: path
+        name: subscription_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.StripeSubscription'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Stripe pause subscription
+      tags:
+      - stripe
+  /api/v1/stripe/subscriptions/:subscription_id/resume:
+    post:
+      consumes:
+      - application/json
+      description: resume subscription
+      parameters:
+      - description: Subscription ID
+        in: path
+        name: subscription_id
+        required: true
+        type: string
+      - description: resume subscription
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.StripeSubscriptionResumeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.StripeSubscription'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Stripe resume subscription
+      tags:
+      - stripe
+  /api/v1/stripe/subscriptions/:subscription_id/unpause:
+    get:
+      consumes:
+      - application/json
+      description: unpause subscription
+      parameters:
+      - description: Subscription ID
+        in: path
+        name: subscription_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.StripeSubscription'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Stripe unpause subscription
+      tags:
+      - stripe
+  /api/v1/users/update-full-name:
+    post:
+      consumes:
+      - application/json
+      description: update user FullName
+      parameters:
+      - description: user FullName
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.UserUpdateFullNameRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Update User FullName
+      tags:
+      - user
+  /api/v1/users/whoami:
+    get:
+      consumes:
+      - application/json
+      description: who am i
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.UserWhoAmIResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_api_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: User WhoAmI
+      tags:
+      - user
+  /sdk/v1/app:
+    get:
+      consumes:
+      - application/json
+      description: app
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.App'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: App
+      tags:
+      - sdk
+    head:
+      consumes:
+      - application/json
+      description: app
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseOK'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: App
+      tags:
+      - sdk
+  /sdk/v1/groups:
+    get:
+      consumes:
+      - application/json
+      description: index group
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.GroupSDKResponse'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Group Index
+      tags:
+      - sdk
+    head:
+      consumes:
+      - application/json
+      description: index group head request
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Group Index Head
+      tags:
+      - sdk
+  /sdk/v1/groups/{group_id}:
+    get:
+      consumes:
+      - application/json
+      description: show group
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseData'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.GroupSDKResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Group Show
+      tags:
+      - sdk
+    head:
+      consumes:
+      - application/json
+      description: show group head request
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Group Show Head
+      tags:
+      - sdk
+  /sdk/v1/groups/{group_id}/stories:
+    get:
+      consumes:
+      - application/json
+      description: index story
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseData'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.StorySDKResponse'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Story Index
+      tags:
+      - sdk
+    head:
+      consumes:
+      - application/json
+      description: index story head request
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Story Index Head
+      tags:
+      - sdk
+  /sdk/v1/reactions:
+    post:
+      consumes:
+      - application/json
+      description: create reaction
+      parameters:
+      - description: group create info
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/model.ReactionInputCreate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseData'
+            - properties:
+                data:
+                  additionalProperties:
+                    type: number
+                  type: object
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/internal_api_delivery_http_sdk_v1.ResponseError'
+      security:
+      - ApiKeyAuth: []
+      summary: Reaction Create
+      tags:
+      - sdk
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

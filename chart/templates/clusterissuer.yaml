@@ -1,0 +1,16 @@
+{{- if .Values.certbot.enabled -}}
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: {{ .Values.certbot.clusterissuer }}
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: lustovs@gmail.com
+    privateKeySecretRef:
+      name: {{ .Values.certbot.secret }}
+    solvers:
+    - http01:
+        ingress:
+          class: nginx
+{{- end }}

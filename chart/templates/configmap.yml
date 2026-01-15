@@ -1,0 +1,73 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.configmaps.name }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-delete-policy": before-hook-creation
+    "helm.sh/hook-weight": "1"
+data:
+{{- if (eq .Values.global.env "production") }}
+  GIN_MODE: "release"
+  MONGO_TIMEOUT: "5s"
+  MONGO_WRITE_TIMEOUT: "5s"
+  MONGO_POOL_LIMIT: "32"
+  HTTP_HOST: "0.0.0.0"
+  HTTP_PORT: "8080"
+  HTTP_READ_TIMEOUT: "25s"
+  HTTP_WRITE_TIMEOUT: "25s"
+  HTTP_MAX_HEADER_BYTES: "1"
+  AUTH_TOKEN_TTL: "1h"
+  AUTH_REFRESH_TTL: "720h"
+  MONGO_ADDRESS: "mongodb:27017"
+  HTTP_DOMAIN: 'storysdk.com'
+  ONE_SIGNAL_APP_ID: '481be936-34cd-4877-b6da-765bec3076bc'
+  STRIPE_USAGE_PRODUCT_ID: "prod_RcwYM1XmOYzG3s"
+  STRIPE_UNLIMITED_MAU_PRICE_ID: "price_1QjgfIFLYsyvFmseu6PN0W1m"
+  STRIPE_DEFAULT_MAU_LIMIT: "1000"
+  STRIPE_SUCCESS_URL: "https://app.storysdk.com/dashboard"
+  STRIPE_CANCEL_URL: "https://app.storysdk.com?subscription=cancel"
+  GOOGLE_REDIRECT_URL: "https://app.storysdk.com/auth/google_callback"
+  MICROSOFT_REDIRECT_URL: "https://app.storysdk.com/auth/microsoft_callback"
+  NEW_RELIC_APP_NAME: "storysdk-prod"
+  CLICKHOUSE_DATABASE: "storysdk"
+  CLICKHOUSE_HOST: "192.168.0.6"
+  CLICKHOUSE_PORT: "9000"
+  CLICKHOUSE_DEBUG: "false"
+  CLICKHOUSE_BATCH_SIZE: "100000"
+  ENABLE_DOCS: "false"
+  IMAGEKIT_APP_ID: "sjmmxp3rk8"
+{{- end }}
+{{- if (eq .Values.global.env "develop") }}
+{{- end }}
+{{- if (eq .Values.global.env "staging") }}
+  GIN_MODE: "release"
+  MONGO_TIMEOUT: "5s"
+  MONGO_WRITE_TIMEOUT: "5s"
+  MONGO_POOL_LIMIT: "32"
+  HTTP_HOST: "0.0.0.0"
+  HTTP_PORT: "8080"
+  HTTP_READ_TIMEOUT: "25s"
+  HTTP_WRITE_TIMEOUT: "25s"
+  HTTP_MAX_HEADER_BYTES: "1"
+  AUTH_TOKEN_TTL: "1h"
+  AUTH_REFRESH_TTL: "720h"
+  MONGO_ADDRESS: "mongodb:27017"
+  HTTP_DOMAIN: 'diffapp.link'
+  ONE_SIGNAL_APP_ID: '481be936-34cd-4877-b6da-765bec3076bc'
+  STRIPE_USAGE_PRODUCT_ID: "prod_RS89fRQR2Gj1Qi"
+  STRIPE_UNLIMITED_MAU_PRICE_ID: "price_1QjHEzFLYsyvFmse6VjjsEkL"
+  STRIPE_DEFAULT_MAU_LIMIT: "1000"
+  STRIPE_SUCCESS_URL: "https://app.diffapp.link/dashboard"
+  STRIPE_CANCEL_URL: "https://app.diffapp.link?subscription=cancel"
+  GOOGLE_REDIRECT_URL: "https://app.diffapp.link/auth/google_callback"
+  MICROSOFT_REDIRECT_URL: "https://app.diffapp.link/auth/microsoft_callback"
+  NEW_RELIC_APP_NAME: "storysdk-stage"
+  CLICKHOUSE_DATABASE: "storysdkstg"
+  CLICKHOUSE_HOST: "192.168.0.6"
+  CLICKHOUSE_PORT: "9000"
+  CLICKHOUSE_DEBUG: "true"
+  CLICKHOUSE_BATCH_SIZE: "100000"
+  ENABLE_DOCS: "true"
+  IMAGEKIT_APP_ID: "sjmmxp3rk8"
+{{- end }}

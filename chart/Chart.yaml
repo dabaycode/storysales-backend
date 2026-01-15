@@ -1,0 +1,10 @@
+apiVersion: v1
+name: storysdk-backend
+appVersion: "1.6.1"
+description: 
+version: 1.6.1
+keywords:
+- storysdk-backend
+maintainers:
+- name: IT
+  email: lustovs@gmail.com

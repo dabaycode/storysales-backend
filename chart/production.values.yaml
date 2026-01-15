@@ -1,0 +1,64 @@
+replicaCount: 3
+
+name: storysdk-backend
+
+imagePullSecret: awsregistry
+
+image:
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 80
+  internalPort: 8080
+  targetport: 8080
+  name: storysdk-backend
+
+configmaps:
+  name: storysdk
+
+secret:
+  name: storysdk
+
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 0
+    maxUnavailable: 1
+
+ingress:
+  enabled: true
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    kubernetes.io/tls-acme: "true"
+    cert-manager.io/cluster-issuer: "storysdk-backend-production-issuer"
+    ingress.kubernetes.io/ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+    nginx.ingress.kubernetes.io/cors-allow-origin: "*"
+  hosts:
+    - api.storysdk.com
+  tls:
+    - secretName: storysdk-backend-production-tls
+      hosts:
+        - api.storysdk.com
+
+certbot:
+  enabled: true
+  clusterissuer: storysdk-backend-production-issuer
+  secret: storysdk-backend-production-tls
+
+nodeSelector:
+  environment: production
+
+resources: { }
+  # limits:
+  #  cpu: 100m
+  #  memory: 128Mi
+  # requests:
+  #  cpu: 100m
+#  memory: 128Mi
+
+tolerations: [ ]
+
+affinity: { }
